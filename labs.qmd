@@ -72,3 +72,9 @@ Use ACS data to move from scatterplots and correlation to simple linear regressi
 Use UT Austin course-evaluation data to extend simple regression to multiple regression, interpret coefficients while holding other variables constant, work with categorical predictors, generate predicted values, and explore interactions.
 
 [Open the teaching guide](labs/lab10/) · [Download the student report](templates/lab10-template.qmd){download="lab10-template.qmd"}
+
+## Case Study, Part I: The American Dream
+
+Explore education, discrimination, and economic optimism across Latino generations using the Latino National Survey. Import a local CSV, construct an index, compare descriptive patterns, fit regression models with interactions, and create figures for a policy poster.
+
+[Open the case study guide](labs/case-study/) · [Download the student template](templates/case-study-template.qmd){download="case-study-template.qmd"} · [Download the LNS data (CSV)](data/lns.csv){download="lns.csv"}

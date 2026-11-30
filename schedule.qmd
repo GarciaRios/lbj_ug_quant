@@ -99,8 +99,8 @@ OpenIntro exercises: Ch. 4: 4.2, 4.8, 4.10, 4.12, 4.16, 4.20; Ch. 5: 5.3, 5.4, 5
 
 | Date | Class activity | Preparation and assignments |
 |---|---|---|
-| **Mon., Nov. 30** | Communicating findings to policy audiences | Project draft |
-| **Wed., Dec. 2** | Case study and project workshop | Bring reproducible analysis |
+| **Mon., Nov. 30** | Case Study, Part I: The American Dream — from a policy question to evidence | [Case study guide](labs/case-study/) · [Student template](templates/case-study-template.qmd){download="case-study-template.qmd"} · [LNS data (CSV)](data/lns.csv){download="lns.csv"} |
+| **Wed., Dec. 2** | Case Study, Part II: From evidence to policy communication and poster design | Bring case study results and figures |
 | **Fri., Dec. 4** | Final project support | Complete remaining analysis |
 | **Mon., Dec. 7** | Final policy-poster session and course synthesis | Present poster and discuss findings |
 

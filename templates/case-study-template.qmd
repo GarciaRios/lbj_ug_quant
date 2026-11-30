@@ -1,0 +1,511 @@
+---
+title: "Case Study, Part I: The American Dream"
+author: "Your name"
+format: html
+editor: visual
+editor_options:
+  chunk_output_type: console
+---
+
+## 1. A research puzzle
+
+We often hear that working hard is the key to getting ahead in the United States. Do people who have spent more generations in this country believe more strongly in this idea? Or might their experiences lead them to a different conclusion?
+
+Today we use the **Latino National Survey (LNS), 2006**, a historical survey of 8,634 Latino adults, to investigate this question. We will not begin with a particular model. We will begin with a question, examine the evidence, and decide what to investigate next. On Wednesday we will use our results to create a policy poster.
+
+**Discussion:** What would you expect to see across immigrant generations? What experiences or characteristics might explain differences in beliefs about economic mobility?
+
+> Your response: 
+
+
+## 2. Import a file from your computer
+
+Download the CSV and Quarto template. Create a folder named `case_study` and put the template in it. Inside that folder create a `data` folder and save the CSV there as `lns.csv`.
+
+```text
+case_study/
+  case-study-template.qmd
+  data/
+    lns.csv
+  figures/
+```
+
+Open your template in RStudio. Use a relative file path so the report remains reproducible. If R cannot find your file, check your working directory with `getwd()` and make sure it points to your case study folder.
+
+```{r}
+library(tidyverse)
+
+lns <- read_csv("data/lns.csv")
+
+glimpse(lns)
+dim(lns)
+```
+
+The teaching CSV contains selected variables from the LNS, with original numeric response codes retained. It does not include the full survey or its weights. Here is our codebook:
+
+| Variable | Meaning / coding |
+|---|---|
+| `generation` | Immigrant generation: 1, 1.5, 2, 2.5, 3, 4 |
+| `poor_work` | Poor people can get ahead in life if they work hard |
+| `latino_work` | Latinos can get ahead in life if they work hard |
+| `job` | Ever unfairly fired or denied a job or promotion |
+| `police` | Ever unfairly treated by police |
+| `housing` | Ever unfairly prevented from moving into a neighborhood |
+| `stores` | Ever treated unfairly or badly in restaurants or stores |
+| `education` | 1 = less than HS; 2 = HS/GED; 3 = some college or more |
+| `age` | Age in years |
+| `female` | 1 = female, 0 = male, as recorded |
+| `mexican` | 1 = Mexican origin, 0 = other Latino origin |
+| `income_group` | Seven ordered household income categories |
+
+**Agreement items:** 1 = strongly disagree, 2 = somewhat disagree, 3 = somewhat agree, 4 = strongly agree, 5 = don't know.
+
+**Discrimination items:** 1 = yes, 2 = no, 3 = don't know/no answer.
+
+**Discussion:** What does one observation represent? Which variables are categorical, even though stored as numbers?
+
+> Your response: 
+
+
+## 3. Do Latinos believe in economic mobility?
+
+The LNS asks two related but distinct questions:
+
+- **Poor people can get ahead in life if they work hard:** a general belief about economic mobility and the role of effort.
+- **Latinos can get ahead in life if they work hard:** a belief about opportunity for a particular group.
+
+A person may believe in the importance of hard work in general while recognizing barriers faced by Latinos. We should not assume these two questions measure exactly the same thing.
+
+Start with the original response categories. A value of 5 does not mean greater agreement than 4!
+
+```{r}
+lns |> count(poor_work)
+lns |> count(latino_work)
+lns |> count(generation)
+```
+
+Keep the raw data unchanged and create a new analysis object. We will treat don't know as missing and use the original four-point scale as an approximate numerical outcome. Generation is a category, not a continuous measurement.
+
+```{r}
+lns_clean <- lns |>
+  mutate(
+    poor_agree = na_if(poor_work, 5),
+    latino_agree = na_if(latino_work, 5),
+    generation = factor(generation)
+  )
+```
+
+Before reducing the responses to a single number, look at the **full distribution of agreement**. The stacked bars show the proportion in each response category within each generation. First examine the general question about poor people.
+
+```{r}
+lns_clean |>
+  filter(!is.na(generation), !is.na(poor_agree)) |>
+  ggplot(aes(x = factor(generation),
+             fill = factor(poor_agree))) +
+  geom_bar(position = "fill") +
+  scale_y_continuous(labels = scales::label_percent()) +
+  scale_fill_brewer(
+    palette = "RdYlGn",
+    breaks = c("1", "2", "3", "4"),
+    labels = c(
+      "Strongly disagree",
+      "Somewhat disagree",
+      "Somewhat agree",
+      "Strongly agree"
+    )
+  ) +
+  labs(
+    x = "Generation",
+    y = "Percentage",
+    fill = "Agreement",
+    title = "Poor people can get ahead in life if they work hard"
+  ) +
+  theme_minimal()
+```
+
+Now use exactly the same graph for the question about Latinos. Keeping the response categories and colors consistent lets us compare the two items.
+
+```{r}
+lns_clean |>
+  filter(!is.na(generation), !is.na(latino_agree)) |>
+  ggplot(aes(x = factor(generation),
+             fill = factor(latino_agree))) +
+  geom_bar(position = "fill") +
+  scale_y_continuous(labels = scales::label_percent()) +
+  scale_fill_brewer(
+    palette = "RdYlGn",
+    breaks = c("1", "2", "3", "4"),
+    labels = c(
+      "Strongly disagree",
+      "Somewhat disagree",
+      "Somewhat agree",
+      "Strongly agree"
+    )
+  ) +
+  labs(
+    x = "Generation",
+    y = "Percentage",
+    fill = "Agreement",
+    title = "Latinos can get ahead in life if they work hard"
+  ) +
+  theme_minimal()
+```
+
+**Discussion:** Are later generations more likely to disagree, or are they primarily less likely to strongly agree? Do the two questions show the same pattern?
+
+> Your response: 
+
+
+The stacked bars contain a lot of information. To make the generational pattern easier to compare across the two questions, let's focus on the percentage strongly agreeing with each statement, by generation. Each percentage uses only substantive responses to that question.
+
+```{r}
+lns |>
+  group_by(generation) |>
+  count(poor_work)
+
+beliefs <- lns_clean |>
+  filter(!is.na(generation)) |>
+  group_by(generation) |>
+  summarise(
+    poor = mean(poor_agree == 4, na.rm = TRUE) * 100,
+    latino = mean(latino_agree == 4, na.rm = TRUE) * 100
+  )
+
+beliefs
+```
+
+We now have one row for each generation, with a percentage for each question. Plot both on the same set of axes to see whether their patterns are similar.
+
+```{r}
+p_beliefs <- ggplot(beliefs, aes(x = generation, group = 1)) +
+  geom_line(aes(y = poor, color = "Poor people")) +
+  geom_point(aes(y = poor, color = "Poor people")) +
+  geom_line(aes(y = latino, color = "Latinos")) +
+  geom_point(aes(y = latino, color = "Latinos")) +
+  labs(
+    x = "Generation", y = "Strongly agree (%)", color = NULL,
+    title = "Who believes hard work leads to opportunity?"
+  ) +
+  theme_minimal()
+
+p_beliefs
+```
+
+**Discussion:** What surprises you about the generational pattern? Can a cross-sectional survey tell us how an individual changes over time? What might explain this pattern?
+
+> Your response: 
+
+
+## 4. Could discrimination be part of the explanation?
+
+The descriptive results raise a new question: why might later generations express less confidence in getting ahead through hard work? One possible explanation is that their experiences of unfair treatment differ. Let's investigate that possibility rather than assume it is true.
+
+The survey asked about four different experiences of unfair treatment. We want to measure how many **types** of discrimination each respondent reports, not how many times discrimination occurred.
+
+```{r}
+lns_clean |> count(job)
+lns_clean |> count(police)
+lns_clean |> count(housing)
+lns_clean |> count(stores)
+```
+
+Recode each item: yes = 1, no = 0, don't know/no answer = NA. Then add the four items. A missing response to any item makes the index missing; we do not assume a missing response means no discrimination.
+
+```{r}
+lns_clean <- lns_clean |>
+  mutate(
+    job_yes = case_when(job == 1 ~ 1, 
+                        job == 2 ~ 0),
+    police_yes = case_when(police == 1 ~ 1, 
+                           police == 2 ~ 0),
+    housing_yes = case_when(housing == 1 ~ 1, 
+                            housing == 2 ~ 0),
+    stores_yes = case_when(stores == 1 ~ 1, 
+                           stores == 2 ~ 0),
+    discrimination = job_yes + police_yes + housing_yes + stores_yes
+  )
+
+lns_clean |> count(discrimination)
+```
+
+**Discussion:** What does a score of 2 mean? Does the index measure frequency, severity, or perceived unfair treatment? What are its limitations?
+
+> Your response: 
+
+
+Now that we have an index, we can ask whether the proportion reporting **at least one** type of discrimination differs across generations. Notice that this is a different outcome from the agreement questions.
+
+```{r}
+disc_by_gen <- lns_clean |>
+  filter(!is.na(generation), !is.na(discrimination)) |>
+  group_by(generation) |>
+  summarise(
+    n = n(),
+    percent = mean(discrimination > 0) * 100
+  )
+
+disc_by_gen
+
+p_disc <- ggplot(disc_by_gen, aes(x = generation, y = percent)) +
+  geom_col(fill = "steelblue") +
+  coord_cartesian(ylim = c(0, 100)) +
+  labs(
+    x = "Generation", y = "Reported at least one type (%)",
+    title = "Reported discrimination across generations",
+    caption = "2006 LNS teaching sample; all four items answered"
+  ) +
+  theme_minimal()
+
+p_disc
+```
+
+**Discussion:** Compare this graph with the previous one. Does the fact that the patterns move in opposite directions establish that discrimination causes lower optimism?
+
+> Your response: 
+
+
+## 5. Move from description to regression
+
+From this point forward, focus on the question about **Latinos** getting ahead through hard work. Create a common analytical sample so that changes in model coefficients do not simply reflect different respondents being included.
+
+The graphs describe separate relationships. Regression lets us examine them together. Could discrimination help account for the generational differences in agreement? Do those differences remain when we compare respondents with similar characteristics?
+
+Treat education as a categorical predictor so that each level can have its own coefficient. Keep `income_group` as a numeric ordered score (1–7) to simplify the model. This assumes that moving up one income category is associated with the same change in agreement at every step. The coefficient is **not** a change per dollar of income.
+
+```{r}
+analysis <- lns_clean |>
+  mutate(
+    education = factor(education, 
+                       levels = c(1, 2, 3),
+                       labels = c(
+                         "Less than HS", 
+                         "HS/GED", 
+                         "Some college or more"))
+  ) |>
+  select(latino_agree, generation, discrimination, education,
+         age, female, mexican, income_group) |>
+  drop_na()
+
+analysis |> count(education)
+analysis |> count(income_group)
+nrow(analysis)
+```
+
+Start with generation alone (`m1`). Next add our discrimination index (`m2`) to see whether the estimated generational differences change. Finally, include education, age, gender, national origin and income (`m3`) to compare respondents who are similar on these characteristics. All three models use the same analytical sample.
+
+```{r}
+m1 <- lm(latino_agree ~ generation, data = analysis)
+
+m2 <- lm(latino_agree ~ generation + discrimination, data = analysis)
+
+m3 <- lm(latino_agree ~ generation + discrimination + education +
+           age + female + mexican + income_group, data = analysis)
+
+summary(m1)
+summary(m2)
+summary(m3)
+```
+
+Rather than comparing every number in the three regression tables, focus first on one meaningful contrast: fourth versus first generation. How does the estimated difference change as we add predictors?
+
+```{r}
+data.frame(
+  model = c("Generation", "Add discrimination", "Add controls"),
+  fourth_vs_first = c(coef(m1)["generation4"],
+                      coef(m2)["generation4"],
+                      coef(m3)["generation4"])
+)
+```
+
+**Discussion:** What changes when we add discrimination? Interpret its coefficient in `m3`, holding the other variables constant. Does a smaller generational coefficient establish a causal explanation?
+
+> Your response: 
+
+
+## 6. Does education change the relationship?
+
+Our previous model assumes that each additional type of discrimination is associated with the same change in agreement for everyone. But education may change expectations about economic opportunity. Might the relationship between discrimination and agreement differ across education groups?
+
+Before fitting the interaction, inspect how many respondents we have at each combination of education and discrimination. What would you expect the relationship to look like?
+
+```{r}
+analysis |> count(education, discrimination)
+
+m4 <- lm(latino_agree ~ generation + discrimination * education +
+           age + female + mexican + income_group, data = analysis)
+
+summary(m4)
+anova(m3, m4)
+```
+
+The additive model (`m3`) assumes the same discrimination slope at every education level. The interaction model (`m4`) allows separate slopes. The `anova(m3, m4)` comparison asks whether allowing those slopes to differ improves the model fit. A significant result is evidence against the equal-slopes assumption under the usual model assumptions; it does not tell us why the slopes differ.
+
+**Discussion:** What does the interaction test tell us? Why might discrimination be associated differently with optimism among people with more formal education?
+
+> Your response: 
+
+
+## 7. Turn our model into a visualization
+
+Use the same prediction workflow as Lab 10. Compare hypothetical respondents who differ in education and number of discrimination types, while holding generation, age, gender, national origin and income category fixed. For this illustration, use second generation, age 40, female, Mexican origin, and the analytical sample's mean income-category score. This mean need not correspond to a literal income category; it is a fixed value in our numeric income specification.
+
+```{r}
+prediction_grid <- expand.grid(
+  discrimination = 0:4,
+  education = levels(analysis$education),
+  generation = "2",
+  age = 40,
+  female = 1,
+  mexican = 1,
+  income_group = mean(analysis$income_group)
+)
+
+preds <- predict(m4, newdata = prediction_grid,
+                 interval = "confidence")
+
+graph_preds <- bind_cols(prediction_grid, as.data.frame(preds))
+
+graph_preds
+```
+
+We have a predicted agreement score for each education–discrimination combination, plus a lower and upper confidence limit. The plot lets us compare the slopes directly. These intervals describe uncertainty about predicted average agreement, not the variation among individual respondents.
+
+```{r}
+p_interaction <- ggplot(graph_preds,
+                        aes(x = discrimination, y = fit, color = education)) +
+  geom_line(linewidth = 1) +
+  geom_pointrange(aes(ymin = lwr, ymax = upr)) +
+  scale_x_continuous(breaks = 0:4) +
+  labs(
+    x = "Number of types of discrimination reported",
+    y = "Predicted agreement (1–4)", color = "Education",
+    title = "Does discrimination challenge belief in economic opportunity?",
+    subtitle = "Predicted agreement that Latinos can get ahead through hard work",
+    caption = "2006 LNS; 95% model-based confidence intervals"
+  ) +
+  theme_minimal()
+
+p_interaction
+```
+
+
+
+**Discussion:** Which education group has the steepest estimated slope? Compare predictions at 0 and 4. Are all combinations common in the data? Is the difference substantively meaningful? What would be an alternative explanation?
+
+> Your response: 
+
+
+## 8. Possible extension: Generation and discrimination (if there is time)
+
+Education is one possible source of differences in the relationship between discrimination and agreement. Generation is another: respondents may interpret unfair treatment differently depending on their experiences growing up in or outside the United States.
+
+Fit this alternative interaction and compare it to the additive model `m3`. We are changing which variable is allowed to modify the discrimination slope, not adding a three-way interaction.
+
+```{r}
+m5 <- lm(latino_agree ~ generation * discrimination + education +
+           age + female + mexican + income_group, data = analysis)
+
+summary(m5)
+anova(m3, m5)
+```
+
+
+As with the education model, we can learn more from a graph than from the interaction coefficients alone. This time vary generation and discrimination, holding education at some college or more, age and income score at their sample means, and gender and national origin at the male and Mexican-origin categories. The fixed profile differs from the one used in `m4`, so focus on the slopes rather than comparing the absolute heights of the two sets of predictions.
+
+```{r}
+prediction_grid_m5 <- expand.grid(
+  discrimination = 0:4,
+  generation = levels(analysis$generation),
+  education = "Some college or more",
+  age = mean(analysis$age, na.rm = TRUE),
+  female = 0,
+  mexican = 1,
+  income_group = mean(analysis$income_group)
+)
+
+preds_m5 <- predict(
+  m5,
+  newdata = prediction_grid_m5,
+  interval = "confidence"
+)
+
+graph_preds_m5 <- bind_cols(
+  prediction_grid_m5,
+  as.data.frame(preds_m5)
+)
+```
+
+First plot all the predicted lines together. Which generations have the steepest slopes? Do the lines appear parallel?
+
+```{r}
+p_generation <- ggplot(
+  graph_preds_m5,
+  aes(x = discrimination, y = fit, color = generation)
+) +
+  geom_line(linewidth = 1.2) +
+  geom_point(size = 2) +
+  scale_x_continuous(breaks = 0:4) +
+  labs(
+    x = "Number of types of discrimination reported",
+    y = "Predicted agreement (1–4)",
+    color = "Generation",
+    title = "Does the relationship differ across generations?",
+    subtitle = "Predicted agreement that Latinos can get ahead through hard work"
+  ) +
+  theme_minimal()
+
+p_generation
+```
+
+Six lines can be difficult to compare, especially once we include uncertainty. Separate panels allow us to see the slope and confidence interval for each generation, on the same axes.
+
+```{r}
+p_generation_ci <- ggplot(
+  graph_preds_m5,
+  aes(x = discrimination, y = fit)
+) +
+  geom_ribbon(aes(ymin = lwr, ymax = upr), alpha = 0.2) +
+  geom_line(linewidth = 1.2, color = "#BF5700") +
+  geom_point(color = "#BF5700") +
+  facet_wrap(~ generation) +
+  scale_x_continuous(breaks = 0:4) +
+  labs(
+    x = "Number of types of discrimination reported",
+    y = "Predicted agreement (1–4)",
+    title = "Discrimination and economic optimism by generation",
+    subtitle = "Latinos can get ahead in life if they work hard",
+    caption = "2006 LNS; 95% model-based confidence intervals"
+  ) +
+  theme_minimal()
+
+p_generation_ci
+```
+
+**Discussion:** Which generations appear to have a stronger negative association? Where is uncertainty greatest? How do the sample sizes at each combination affect our confidence in the pattern? Does a difference in the plotted slopes establish a causal explanation?
+
+> Your response: 
+
+
+## 9. Save your evidence for Wednesday
+
+We have gone from a research puzzle to descriptive evidence, then to models and predicted values. Save the three core figures so we can select and refine them for a policy audience on Wednesday. If you completed the optional extension, you can save its graph as well.
+
+```{r}
+dir.create("figures", showWarnings = FALSE)
+
+ggsave("figures/beliefs_by_generation.png", p_beliefs,
+       width = 8, height = 5, dpi = 300)
+ggsave("figures/discrimination_by_generation.png", p_disc,
+       width = 8, height = 5, dpi = 300)
+ggsave("figures/education_interaction.png", p_interaction,
+       width = 9, height = 5, dpi = 300)
+
+if (exists("p_generation_ci")) {
+  ggsave("figures/generation_interaction.png", p_generation_ci,
+         width = 9, height = 6, dpi = 300)
+}
+```
+
+**Discussion:** Write one sentence stating your main finding, one explaining its policy relevance, and one identifying a limitation. Which figure would you put on a poster? Why?
+
+> Your response:
