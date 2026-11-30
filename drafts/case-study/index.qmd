@@ -1,0 +1,403 @@
+---
+title: "Case Study, Part I: Education, Gender, Race, and Economic Inequality"
+subtitle: "November 30, 2026 — From a policy question to evidence"
+execute:
+  eval: false
+---
+
+[Download the CSV](acs.csv){.btn .btn-primary download="acs.csv"} · [Download the student Quarto template](case-study-template.qmd){.btn .btn-outline-primary download="case-study-template.qmd"}
+
+## 1. A policy question
+
+Education is often viewed as a path to economic opportunity. But do people with similar education, age, and working hours have similar annual earnings?
+
+**Research question:** How are annual earnings associated with gender, race, and education? Does the gender earnings gap change across education levels?
+
+Today we will conduct the analysis. On Wednesday we will turn our findings into a policy poster.
+
+**Discussion**
+
+- What would you expect to find? Why?
+- What is our outcome variable? Which predictors might help explain differences in earnings?
+
+
+## 2. Organize your files and import data
+
+Create a folder named `case_study`. Save the student Quarto file in that folder. Inside it, create a folder named `data` and save the downloaded CSV there as `acs.csv`. Create another folder named `figures`.
+
+```text
+case_study/
+  case-study-template.qmd
+  data/
+    acs.csv
+  figures/
+```
+
+Open the Quarto file in RStudio. The relative path below tells R to look inside the `data` folder. If you run the code interactively, make sure your working directory is the case study folder (`getwd()` lets you check it). The file chooser is useful for troubleshooting but a relative path is better for a reproducible report.
+
+The data come from OpenIntro's [2012 American Community Survey teaching dataset](https://www.openintro.org/data/index.php?data=acs12), distributed as a CSV through [Rdatasets](https://github.com/vincentarelbundock/Rdatasets/blob/master/csv/openintro/acs12.csv). There are 2,000 rows and 13 original variables; the exported row-number column has been removed.
+
+```{r}
+library(tidyverse)
+
+acs <- read_csv("data/acs.csv")
+
+glimpse(acs)
+dim(acs)
+```
+
+**Discussion**
+
+- What does one row represent? How many rows and columns do we have?
+
+
+## 3. Define the analytical sample
+
+We focus on employed respondents who report positive annual income and positive weekly working hours, with age, race, gender, and education recorded. This is a decision about which population we study, not just a coding step.
+
+| Variable | Meaning |
+|---|---|
+| income | Annual income (dollars) |
+| employment | Employment status |
+| hrs_work | Weekly hours worked |
+| gender | Recorded gender |
+| race | Recorded race (white, black, asian, other) |
+| edu | Education category (hs or lower, college, grad) |
+| age | Age in years |
+
+Use the dataset's original categories; we do not need to recode them. The category labels are broad and do not capture the full diversity of racial, ethnic, or educational experiences.
+
+```{r}
+acs |>
+  count(employment)
+
+acs_emp <- acs |>
+  filter(
+    employment == "employed",
+    income > 0,
+    hrs_work > 0,
+    !is.na(age),
+    !is.na(gender),
+    !is.na(race),
+    !is.na(edu)
+  )
+
+dim(acs_emp)
+
+acs_emp |> count(gender)
+acs_emp |> count(race)
+acs_emp |> count(edu)
+```
+
+**Discussion**
+
+- How many observations remain? Who is excluded?
+- Why might our findings differ from an analysis of everyone in the original sample?
+
+
+## 4. Explore the outcome
+
+Start by understanding the distribution of annual earnings.
+
+```{r}
+ggplot(acs_emp, aes(x = income)) +
+  geom_histogram(bins = 35, color = "white") +
+  labs(x = "Annual income ($)", y = "Number of respondents") +
+  theme_minimal()
+
+acs_emp |>
+  summarise(
+    mean_income = mean(income),
+    median_income = median(income),
+    sd_income = sd(income)
+  )
+```
+
+**Discussion**
+
+- Is the distribution symmetric? Which measure of center is more resistant to unusually high incomes?
+
+
+## 5. Compare earnings by gender and race
+
+Before fitting models, describe the differences that we actually observe.
+
+```{r}
+acs_emp |>
+  group_by(gender) |>
+  summarise(
+    n = n(),
+    mean_income = mean(income),
+    median_income = median(income),
+    .groups = "drop"
+  )
+
+ggplot(acs_emp, aes(x = gender, y = income)) +
+  geom_boxplot() +
+  labs(x = "Gender", y = "Annual income ($)") +
+  theme_minimal()
+
+t.test(income ~ gender, data = acs_emp)
+```
+
+```{r}
+acs_emp |>
+  group_by(race) |>
+  summarise(
+    n = n(),
+    mean_income = mean(income),
+    median_income = median(income),
+    .groups = "drop"
+  )
+
+ggplot(acs_emp, aes(x = race, y = income)) +
+  geom_boxplot() +
+  labs(x = "Race", y = "Annual income ($)") +
+  theme_minimal()
+
+summary(aov(income ~ race, data = acs_emp))
+```
+
+**Discussion**
+
+- What is the observed gender difference? What does the confidence interval tell us?
+- How do earnings differ across racial groups? Are sample sizes similar? What does the ANOVA test tell us, and what does it not tell us?
+
+
+## 6. Does education tell us more?
+
+Compare mean and median earnings at each education level, separately by gender.
+
+```{r}
+earnings_edu <- acs_emp |>
+  group_by(edu, gender) |>
+  summarise(
+    n = n(),
+    mean_income = mean(income),
+    median_income = median(income),
+    .groups = "drop"
+  )
+
+earnings_edu
+
+p_observed <- ggplot(
+  earnings_edu,
+  aes(x = edu, y = mean_income, fill = gender)
+) +
+  geom_col(position = "dodge") +
+  scale_x_discrete(limits = c("hs or lower", "college", "grad")) +
+  labs(
+    x = "Education",
+    y = "Average annual income ($)",
+    fill = "Gender",
+    title = "Annual income by gender and education"
+  ) +
+  theme_minimal()
+
+p_observed
+```
+
+**Discussion**
+
+- Does the absolute earnings gap appear to narrow or widen as education increases?
+- Would comparing percentage gaps give the same story as comparing dollar gaps?
+- Do these comparisons hold other variables constant?
+
+
+## 7. Build multiple regression models
+
+Now ask whether the estimated gender gap persists after accounting for additional characteristics. Use the same analytical sample for all models.
+
+```{r}
+m1 <- lm(income ~ gender, data = acs_emp)
+
+m2 <- lm(
+  income ~ gender + edu + age + hrs_work,
+  data = acs_emp
+)
+
+m3 <- lm(
+  income ~ gender + edu + age + hrs_work + race,
+  data = acs_emp
+)
+
+summary(m1)
+summary(m2)
+summary(m3)
+
+data.frame(
+  model = c("Gender only", "Add education, age, hours", "Add race"),
+  gender_gap = c(
+    coef(m1)["gendermale"],
+    coef(m2)["gendermale"],
+    coef(m3)["gendermale"]
+  )
+)
+```
+
+**Discussion**
+
+- How does the gender coefficient change across models? Interpret it in m3.
+- Which race and education categories are the reference categories? Interpret one coefficient for each.
+- Does adjusting for these variables establish that any remaining gap is caused by discrimination? Why not?
+
+
+## 8. Allow the gender gap to differ by education
+
+In the additive model, the estimated dollar difference by gender is constant across education categories. An interaction allows that gap to vary.
+
+```r
+income ~ gender * edu + age + hrs_work + race
+```
+
+The interaction model includes gender, education, and their interaction.
+
+```{r}
+m4 <- lm(
+  income ~ gender * edu + age + hrs_work + race,
+  data = acs_emp
+)
+
+summary(m4)
+
+anova(m3, m4)
+```
+
+**Discussion**
+
+- What does the interaction allow that m3 does not?
+- Does the overall model comparison provide evidence that the interaction improves the fit?
+
+
+## 9. Make the findings visible with predicted values
+
+Compare hypothetical profiles at age 40, 40 weekly hours, and race recorded as white. These are illustrative profiles, not a claim that everyone in a given group earns this amount. In this model the gender gaps at each education level are assumed to be the same across race categories.
+
+The confidence intervals represent uncertainty about the estimated mean for each profile, not the range of individual incomes.
+
+```{r}
+prediction_grid <- expand.grid(
+  edu = c("hs or lower", "college", "grad"),
+  gender = c("female", "male"),
+  age = 40,
+  hrs_work = 40,
+  race = "white"
+)
+
+preds <- predict(
+  m4,
+  newdata = prediction_grid,
+  interval = "confidence"
+)
+
+graph_preds <- bind_cols(
+  prediction_grid,
+  as.data.frame(preds)
+)
+
+graph_preds
+```
+
+```{r}
+p_adjusted <- ggplot(
+  graph_preds,
+  aes(x = edu, y = fit, color = gender)
+) +
+  geom_pointrange(
+    aes(ymin = lwr, ymax = upr),
+    position = position_dodge(width = 0.35)
+  ) +
+  scale_x_discrete(limits = c("hs or lower", "college", "grad")) +
+  labs(
+    x = "Education",
+    y = "Predicted annual income ($)",
+    color = "Gender",
+    title = "Does the gender earnings gap change with education?",
+    subtitle = "Predictions at age 40, 40 hours per week, and white race category",
+    caption = "2012 ACS teaching sample; 95% confidence intervals for predicted means"
+  ) +
+  theme_minimal()
+
+p_adjusted
+```
+
+**Discussion**
+
+- At which education level is the estimated dollar gap largest?
+- What is being held constant?
+- Why might confidence intervals differ in width?
+- How would you explain this plot to a policymaker?
+
+
+## 10. Optional extension: Does the gender gap vary by race?
+
+Only after completing the core analysis, explore this alternative interaction. Some race-by-gender groups contain few respondents, so treat their estimates with caution.
+
+```{r}
+acs_emp |> count(race, gender)
+
+m5 <- lm(
+  income ~ gender * race + edu + age + hrs_work,
+  data = acs_emp
+)
+
+summary(m5)
+
+anova(m3, m5)
+
+race_grid <- expand.grid(
+  race = c("white", "black", "asian", "other"),
+  gender = c("female", "male"),
+  edu = "college",
+  age = 40,
+  hrs_work = 40
+)
+
+race_preds <- predict(m5, newdata = race_grid, interval = "confidence")
+
+graph_race <- bind_cols(race_grid, as.data.frame(race_preds))
+
+ggplot(graph_race, aes(x = race, y = fit, color = gender)) +
+  geom_pointrange(
+    aes(ymin = lwr, ymax = upr),
+    position = position_dodge(width = 0.35)
+  ) +
+  labs(
+    x = "Race",
+    y = "Predicted annual income ($)",
+    color = "Gender",
+    subtitle = "College education, age 40, 40 hours per week"
+  ) +
+  theme_minimal()
+```
+
+**Discussion**
+
+- Which groups have particularly small sample sizes?
+- How does uncertainty change across groups? Why should we be cautious about this interaction?
+
+
+## 11. Save your figures for Wednesday
+
+We will use these figures when we build a poster on Wednesday. Save both figures to your local folder.
+
+```{r}
+dir.create("figures", showWarnings = FALSE)
+
+ggsave("figures/observed_earnings.png",
+       plot = p_observed, width = 8, height = 5, dpi = 300)
+
+ggsave("figures/adjusted_earnings.png",
+       plot = p_adjusted, width = 8, height = 5, dpi = 300)
+```
+
+**Discussion**
+
+- Write one sentence describing the strongest finding, one explaining why it might matter for public policy, and one identifying a limitation.
+- What additional information would you want before making a policy recommendation?
+
+## What our evidence can and cannot tell us
+
+These are historical, unweighted, observational data from a teaching sample. They do not provide current nationally representative estimates. Income is skewed; small groups and extreme observations can influence means and regression estimates. The sample excludes people without positive earnings and reported positive hours, so it does not capture disparities in employment or labor-force participation. We do not observe all relevant characteristics (such as occupation, experience, or weeks worked). Our models describe associations, not causal effects of gender, race, or education. The dollar gap and percentage gap answer different questions.
+
+On Wednesday we will select the strongest evidence, explain uncertainty, and create a policy poster.
