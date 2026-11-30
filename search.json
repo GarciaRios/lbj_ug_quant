@@ -588,69 +588,6 @@
     "text": "On Your Own\nCreate an object called weekly_hours, use it to estimate the total scheduled class hours in a 15-week semester, and explain what your result means.\n\nBonus\nAdd a new chunk under the On Your own section and create an object called students containing the number of students in your section. Then calculate the number of four-person groups that could be formed."
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Undergraduate Quantitative Methods",
-    "section": "",
-    "text": "Instructor: Sergio I. García-Ríos\nTeaching Assistant: Sarah Traore\nInstitution: LBJ School of Public Affairs, The University of Texas at Austin\nSemester: Fall 2026\n\n\n\nMeeting\nTime\nLocation\n\n\n\n\nMonday lecture\n2:00–3:00 p.m.\nSRH 3.B10\n\n\nWednesday guided lab\n2:00–3:00 p.m.\nSRH 3.B10\n\n\nFriday section 1\n9:00–10:00 a.m.\nSRH 3.216\n\n\nFriday section 2\n10:00–11:00 a.m.\nSRH 3.216\n\n\n\n\n\nSergio I. García-Ríos: By appointment\nSarah Traore: Wednesday, 12:30–2:00 p.m.; Friday, 11:00 a.m.–12:30 p.m."
-  },
-  {
-    "objectID": "index.html#course-information",
-    "href": "index.html#course-information",
-    "title": "Undergraduate Quantitative Methods",
-    "section": "",
-    "text": "Instructor: Sergio I. García-Ríos\nTeaching Assistant: Sarah Traore\nInstitution: LBJ School of Public Affairs, The University of Texas at Austin\nSemester: Fall 2026\n\n\n\nMeeting\nTime\nLocation\n\n\n\n\nMonday lecture\n2:00–3:00 p.m.\nSRH 3.B10\n\n\nWednesday guided lab\n2:00–3:00 p.m.\nSRH 3.B10\n\n\nFriday section 1\n9:00–10:00 a.m.\nSRH 3.216\n\n\nFriday section 2\n10:00–11:00 a.m.\nSRH 3.216\n\n\n\n\n\nSergio I. García-Ríos: By appointment\nSarah Traore: Wednesday, 12:30–2:00 p.m.; Friday, 11:00 a.m.–12:30 p.m."
-  },
-  {
-    "objectID": "index.html#about-the-course",
-    "href": "index.html#about-the-course",
-    "title": "Undergraduate Quantitative Methods",
-    "section": "About the course",
-    "text": "About the course\nThis course introduces students to quantitative reasoning as a way to answer substantive questions about public policy. We will learn how to collect, explore, visualize, and analyze data; evaluate uncertainty; and communicate findings clearly and responsibly.\nThe course connects three elements throughout the semester:\n\nStatistical reasoning\nR programming\nPublic-policy applications\n\nNo prior experience with R is required."
-  },
-  {
-    "objectID": "index.html#weekly-rhythm",
-    "href": "index.html#weekly-rhythm",
-    "title": "Undergraduate Quantitative Methods",
-    "section": "Weekly rhythm",
-    "text": "Weekly rhythm\nMonday: Lecture\nWe introduce the substantive question and the statistical concepts needed to answer it.\nWednesday: Guided lab\nWe work through the method together in R using real data.\nFriday: Lab section\nSarah reviews difficult material, helps troubleshoot code, and supports students as they work on the lab’s On Your Own section."
-  },
-  {
-    "objectID": "assignments.html",
-    "href": "assignments.html",
-    "title": "Assignments",
-    "section": "",
-    "text": "Problem sets reinforce the statistical reasoning behind the methods used in class and labs. They consist primarily of selected exercises from OpenIntro Statistics, 4th edition.\nStudents should:\n\nshow the reasoning or calculations used to reach an answer;\nexplain answers in context when interpretation is requested;\nsubmit their own work through Canvas; and\nbegin early enough to use Friday sections for questions.\n\nStudents may discuss approaches with classmates, but each student must prepare and submit their own answers."
-  },
-  {
-    "objectID": "assignments.html#problem-sets",
-    "href": "assignments.html#problem-sets",
-    "title": "Assignments",
-    "section": "",
-    "text": "Problem sets reinforce the statistical reasoning behind the methods used in class and labs. They consist primarily of selected exercises from OpenIntro Statistics, 4th edition.\nStudents should:\n\nshow the reasoning or calculations used to reach an answer;\nexplain answers in context when interpretation is requested;\nsubmit their own work through Canvas; and\nbegin early enough to use Friday sections for questions.\n\nStudents may discuss approaches with classmates, but each student must prepare and submit their own answers."
-  },
-  {
-    "objectID": "assignments.html#labs",
-    "href": "assignments.html#labs",
-    "title": "Assignments",
-    "section": "Labs",
-    "text": "Labs\nLabs provide guided practice with real data in R. Most coding will be completed together on Wednesday. Friday sections revisit the central ideas, troubleshoot code, and support the On Your Own work.\nFor each lab, students will use:\n\na detailed online teaching guide; and\na downloadable student lab template in Quarto.\n\nUnless otherwise specified, submit both the source .qmd file and the rendered HTML output through Canvas.\nView all labs"
-  },
-  {
-    "objectID": "assignments.html#midterm",
-    "href": "assignments.html#midterm",
-    "title": "Assignments",
-    "section": "Midterm",
-    "text": "Midterm\nThe midterm covers Units 1–4 and emphasizes statistical reasoning, interpretation, and manageable calculations. It does not require R coding. Students may use one double-sided reference sheet prepared by them."
-  },
-  {
-    "objectID": "assignments.html#project-proposal-and-final-applied-project",
-    "href": "assignments.html#project-proposal-and-final-applied-project",
-    "title": "Assignments",
-    "section": "Project proposal and final applied project",
-    "text": "Project proposal and final applied project\nThe project asks students to formulate an empirical public-policy question, analyze appropriate data, interpret the results, and communicate the findings clearly.\nThe final project has two connected products:\n\nIndividual reproducible analysis and report (20%): A Quarto report containing the question, data documentation, analysis, results, interpretation, uncertainty, and limitations.\nPolicy poster and presentation (10%): A concise poster translating the project for a nontechnical policy audience, accompanied by a brief oral explanation during the class poster session.\n\nThe poster should emphasize one clear question, one or two effective visualizations, the principal finding, substantive importance, and limitations. The poster does not replace the individual code and report."
-  },
-  {
     "objectID": "labs.html",
     "href": "labs.html",
     "title": "Labs",
@@ -733,6 +670,146 @@
     "title": "Labs",
     "section": "Lab 10: Multiple Regression and Predicted Values",
     "text": "Lab 10: Multiple Regression and Predicted Values\nUse UT Austin course-evaluation data to extend simple regression to multiple regression, interpret coefficients while holding other variables constant, work with categorical predictors, generate predicted values, and explore interactions.\nOpen the teaching guide · Download the student report"
+  },
+  {
+    "objectID": "labs.html#case-study-part-i-the-american-dream",
+    "href": "labs.html#case-study-part-i-the-american-dream",
+    "title": "Labs",
+    "section": "Case Study, Part I: The American Dream",
+    "text": "Case Study, Part I: The American Dream\nExplore education, discrimination, and economic optimism across Latino generations using the Latino National Survey. Import a local CSV, construct an index, compare descriptive patterns, fit regression models with interactions, and create figures for a policy poster.\nOpen the case study guide · Download the student template · Download the LNS data (CSV)"
+  },
+  {
+    "objectID": "assignments.html",
+    "href": "assignments.html",
+    "title": "Assignments",
+    "section": "",
+    "text": "Problem sets reinforce the statistical reasoning behind the methods used in class and labs. They consist primarily of selected exercises from OpenIntro Statistics, 4th edition.\nStudents should:\n\nshow the reasoning or calculations used to reach an answer;\nexplain answers in context when interpretation is requested;\nsubmit their own work through Canvas; and\nbegin early enough to use Friday sections for questions.\n\nStudents may discuss approaches with classmates, but each student must prepare and submit their own answers."
+  },
+  {
+    "objectID": "assignments.html#problem-sets",
+    "href": "assignments.html#problem-sets",
+    "title": "Assignments",
+    "section": "",
+    "text": "Problem sets reinforce the statistical reasoning behind the methods used in class and labs. They consist primarily of selected exercises from OpenIntro Statistics, 4th edition.\nStudents should:\n\nshow the reasoning or calculations used to reach an answer;\nexplain answers in context when interpretation is requested;\nsubmit their own work through Canvas; and\nbegin early enough to use Friday sections for questions.\n\nStudents may discuss approaches with classmates, but each student must prepare and submit their own answers."
+  },
+  {
+    "objectID": "assignments.html#labs",
+    "href": "assignments.html#labs",
+    "title": "Assignments",
+    "section": "Labs",
+    "text": "Labs\nLabs provide guided practice with real data in R. Most coding will be completed together on Wednesday. Friday sections revisit the central ideas, troubleshoot code, and support the On Your Own work.\nFor each lab, students will use:\n\na detailed online teaching guide; and\na downloadable student lab template in Quarto.\n\nUnless otherwise specified, submit both the source .qmd file and the rendered HTML output through Canvas.\nView all labs"
+  },
+  {
+    "objectID": "assignments.html#midterm",
+    "href": "assignments.html#midterm",
+    "title": "Assignments",
+    "section": "Midterm",
+    "text": "Midterm\nThe midterm covers Units 1–4 and emphasizes statistical reasoning, interpretation, and manageable calculations. It does not require R coding. Students may use one double-sided reference sheet prepared by them."
+  },
+  {
+    "objectID": "assignments.html#project-proposal-and-final-applied-project",
+    "href": "assignments.html#project-proposal-and-final-applied-project",
+    "title": "Assignments",
+    "section": "Project proposal and final applied project",
+    "text": "Project proposal and final applied project\nThe project asks students to formulate an empirical public-policy question, analyze appropriate data, interpret the results, and communicate the findings clearly.\nThe final project has two connected products:\n\nIndividual reproducible analysis and report (20%): A Quarto report containing the question, data documentation, analysis, results, interpretation, uncertainty, and limitations.\nPolicy poster and presentation (10%): A concise poster translating the project for a nontechnical policy audience, accompanied by a brief oral explanation during the class poster session.\n\nThe poster should emphasize one clear question, one or two effective visualizations, the principal finding, substantive importance, and limitations. The poster does not replace the individual code and report."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Undergraduate Quantitative Methods",
+    "section": "",
+    "text": "Instructor: Sergio I. García-Ríos\nTeaching Assistant: Sarah Traore\nInstitution: LBJ School of Public Affairs, The University of Texas at Austin\nSemester: Fall 2026\n\n\n\nMeeting\nTime\nLocation\n\n\n\n\nMonday lecture\n2:00–3:00 p.m.\nSRH 3.B10\n\n\nWednesday guided lab\n2:00–3:00 p.m.\nSRH 3.B10\n\n\nFriday section 1\n9:00–10:00 a.m.\nSRH 3.216\n\n\nFriday section 2\n10:00–11:00 a.m.\nSRH 3.216\n\n\n\n\n\nSergio I. García-Ríos: By appointment\nSarah Traore: Wednesday, 12:30–2:00 p.m.; Friday, 11:00 a.m.–12:30 p.m."
+  },
+  {
+    "objectID": "index.html#course-information",
+    "href": "index.html#course-information",
+    "title": "Undergraduate Quantitative Methods",
+    "section": "",
+    "text": "Instructor: Sergio I. García-Ríos\nTeaching Assistant: Sarah Traore\nInstitution: LBJ School of Public Affairs, The University of Texas at Austin\nSemester: Fall 2026\n\n\n\nMeeting\nTime\nLocation\n\n\n\n\nMonday lecture\n2:00–3:00 p.m.\nSRH 3.B10\n\n\nWednesday guided lab\n2:00–3:00 p.m.\nSRH 3.B10\n\n\nFriday section 1\n9:00–10:00 a.m.\nSRH 3.216\n\n\nFriday section 2\n10:00–11:00 a.m.\nSRH 3.216\n\n\n\n\n\nSergio I. García-Ríos: By appointment\nSarah Traore: Wednesday, 12:30–2:00 p.m.; Friday, 11:00 a.m.–12:30 p.m."
+  },
+  {
+    "objectID": "index.html#about-the-course",
+    "href": "index.html#about-the-course",
+    "title": "Undergraduate Quantitative Methods",
+    "section": "About the course",
+    "text": "About the course\nThis course introduces students to quantitative reasoning as a way to answer substantive questions about public policy. We will learn how to collect, explore, visualize, and analyze data; evaluate uncertainty; and communicate findings clearly and responsibly.\nThe course connects three elements throughout the semester:\n\nStatistical reasoning\nR programming\nPublic-policy applications\n\nNo prior experience with R is required."
+  },
+  {
+    "objectID": "index.html#weekly-rhythm",
+    "href": "index.html#weekly-rhythm",
+    "title": "Undergraduate Quantitative Methods",
+    "section": "Weekly rhythm",
+    "text": "Weekly rhythm\nMonday: Lecture\nWe introduce the substantive question and the statistical concepts needed to answer it.\nWednesday: Guided lab\nWe work through the method together in R using real data.\nFriday: Lab section\nSarah reviews difficult material, helps troubleshoot code, and supports students as they work on the lab’s On Your Own section."
+  },
+  {
+    "objectID": "labs/case-study/index.html",
+    "href": "labs/case-study/index.html",
+    "title": "Case Study, Part I: The American Dream",
+    "section": "",
+    "text": "Download the data (CSV) · Download the student template"
+  },
+  {
+    "objectID": "labs/case-study/index.html#a-research-puzzle",
+    "href": "labs/case-study/index.html#a-research-puzzle",
+    "title": "Case Study, Part I: The American Dream",
+    "section": "1. A research puzzle",
+    "text": "1. A research puzzle\nWe often hear that working hard is the key to getting ahead in the United States. Do people who have spent more generations in this country believe more strongly in this idea? Or might their experiences lead them to a different conclusion?\nToday we use the Latino National Survey (LNS), 2006, a historical survey of 8,634 Latino adults, to investigate this question. We will not begin with a particular model. We will begin with a question, examine the evidence, and decide what to investigate next. On Wednesday we will use our results to create a policy poster.\nDiscussion: What would you expect to see across immigrant generations? What experiences or characteristics might explain differences in beliefs about economic mobility?"
+  },
+  {
+    "objectID": "labs/case-study/index.html#import-a-file-from-your-computer",
+    "href": "labs/case-study/index.html#import-a-file-from-your-computer",
+    "title": "Case Study, Part I: The American Dream",
+    "section": "2. Import a file from your computer",
+    "text": "2. Import a file from your computer\nDownload the CSV and Quarto template. Create a folder named case_study and put the template in it. Inside that folder create a data folder and save the CSV there as lns.csv.\ncase_study/\n  case-study-template.qmd\n  data/\n    lns.csv\n  figures/\nOpen your template in RStudio. Use a relative file path so the report remains reproducible. If R cannot find your file, check your working directory with getwd() and make sure it points to your case study folder.\n\nlibrary(tidyverse)\n\nlns &lt;- read_csv(\"data/lns.csv\")\n\nglimpse(lns)\ndim(lns)\n\nThe teaching CSV contains selected variables from the LNS, with original numeric response codes retained. It does not include the full survey or its weights. Here is our codebook:\n\n\n\nVariable\nMeaning / coding\n\n\n\n\ngeneration\nImmigrant generation: 1, 1.5, 2, 2.5, 3, 4\n\n\npoor_work\nPoor people can get ahead in life if they work hard\n\n\nlatino_work\nLatinos can get ahead in life if they work hard\n\n\njob\nEver unfairly fired or denied a job or promotion\n\n\npolice\nEver unfairly treated by police\n\n\nhousing\nEver unfairly prevented from moving into a neighborhood\n\n\nstores\nEver treated unfairly or badly in restaurants or stores\n\n\neducation\n1 = less than HS; 2 = HS/GED; 3 = some college or more\n\n\nage\nAge in years\n\n\nfemale\n1 = female, 0 = male, as recorded\n\n\nmexican\n1 = Mexican origin, 0 = other Latino origin\n\n\nincome_group\nSeven ordered household income categories\n\n\n\nAgreement items: 1 = strongly disagree, 2 = somewhat disagree, 3 = somewhat agree, 4 = strongly agree, 5 = don’t know.\nDiscrimination items: 1 = yes, 2 = no, 3 = don’t know/no answer.\nDiscussion: What does one observation represent? Which variables are categorical, even though stored as numbers?"
+  },
+  {
+    "objectID": "labs/case-study/index.html#do-latinos-believe-in-economic-mobility",
+    "href": "labs/case-study/index.html#do-latinos-believe-in-economic-mobility",
+    "title": "Case Study, Part I: The American Dream",
+    "section": "3. Do Latinos believe in economic mobility?",
+    "text": "3. Do Latinos believe in economic mobility?\nThe LNS asks two related but distinct questions:\n\nPoor people can get ahead in life if they work hard: a general belief about economic mobility and the role of effort.\nLatinos can get ahead in life if they work hard: a belief about opportunity for a particular group.\n\nA person may believe in the importance of hard work in general while recognizing barriers faced by Latinos. We should not assume these two questions measure exactly the same thing.\nStart with the original response categories. A value of 5 does not mean greater agreement than 4!\n\nlns |&gt; count(poor_work)\nlns |&gt; count(latino_work)\nlns |&gt; count(generation)\n\nKeep the raw data unchanged and create a new analysis object. We will treat don’t know as missing and use the original four-point scale as an approximate numerical outcome. Generation is a category, not a continuous measurement.\n\nlns_clean &lt;- lns |&gt;\n  mutate(\n    poor_agree = na_if(poor_work, 5),\n    latino_agree = na_if(latino_work, 5),\n    generation = factor(generation)\n  )\n\nBefore reducing the responses to a single number, look at the full distribution of agreement. The stacked bars show the proportion in each response category within each generation. First examine the general question about poor people.\n\nlns_clean |&gt;\n  filter(!is.na(generation), !is.na(poor_agree)) |&gt;\n  ggplot(aes(x = factor(generation),\n             fill = factor(poor_agree))) +\n  geom_bar(position = \"fill\") +\n  scale_y_continuous(labels = scales::label_percent()) +\n  scale_fill_brewer(\n    palette = \"RdYlGn\",\n    breaks = c(\"1\", \"2\", \"3\", \"4\"),\n    labels = c(\n      \"Strongly disagree\",\n      \"Somewhat disagree\",\n      \"Somewhat agree\",\n      \"Strongly agree\"\n    )\n  ) +\n  labs(\n    x = \"Generation\",\n    y = \"Percentage\",\n    fill = \"Agreement\",\n    title = \"Poor people can get ahead in life if they work hard\"\n  ) +\n  theme_minimal()\n\nNow use exactly the same graph for the question about Latinos. Keeping the response categories and colors consistent lets us compare the two items.\n\nlns_clean |&gt;\n  filter(!is.na(generation), !is.na(latino_agree)) |&gt;\n  ggplot(aes(x = factor(generation),\n             fill = factor(latino_agree))) +\n  geom_bar(position = \"fill\") +\n  scale_y_continuous(labels = scales::label_percent()) +\n  scale_fill_brewer(\n    palette = \"RdYlGn\",\n    breaks = c(\"1\", \"2\", \"3\", \"4\"),\n    labels = c(\n      \"Strongly disagree\",\n      \"Somewhat disagree\",\n      \"Somewhat agree\",\n      \"Strongly agree\"\n    )\n  ) +\n  labs(\n    x = \"Generation\",\n    y = \"Percentage\",\n    fill = \"Agreement\",\n    title = \"Latinos can get ahead in life if they work hard\"\n  ) +\n  theme_minimal()\n\nDiscussion: Are later generations more likely to disagree, or are they primarily less likely to strongly agree? Do the two questions show the same pattern?\nThe stacked bars contain a lot of information. To make the generational pattern easier to compare across the two questions, let’s focus on the percentage strongly agreeing with each statement, by generation. Each percentage uses only substantive responses to that question.\n\nlns |&gt;\n  group_by(generation) |&gt;\n  count(poor_work)\n\nbeliefs &lt;- lns_clean |&gt;\n  filter(!is.na(generation)) |&gt;\n  group_by(generation) |&gt;\n  summarise(\n    poor = mean(poor_agree == 4, na.rm = TRUE) * 100,\n    latino = mean(latino_agree == 4, na.rm = TRUE) * 100\n  )\n\nbeliefs\n\nWe now have one row for each generation, with a percentage for each question. Plot both on the same set of axes to see whether their patterns are similar.\n\np_beliefs &lt;- ggplot(beliefs, aes(x = generation, group = 1)) +\n  geom_line(aes(y = poor, color = \"Poor people\")) +\n  geom_point(aes(y = poor, color = \"Poor people\")) +\n  geom_line(aes(y = latino, color = \"Latinos\")) +\n  geom_point(aes(y = latino, color = \"Latinos\")) +\n  labs(\n    x = \"Generation\", y = \"Strongly agree (%)\", color = NULL,\n    title = \"Who believes hard work leads to opportunity?\"\n  ) +\n  theme_minimal()\n\np_beliefs\n\nDiscussion: What surprises you about the generational pattern? Can a cross-sectional survey tell us how an individual changes over time? What might explain this pattern?"
+  },
+  {
+    "objectID": "labs/case-study/index.html#could-discrimination-be-part-of-the-explanation",
+    "href": "labs/case-study/index.html#could-discrimination-be-part-of-the-explanation",
+    "title": "Case Study, Part I: The American Dream",
+    "section": "4. Could discrimination be part of the explanation?",
+    "text": "4. Could discrimination be part of the explanation?\nThe descriptive results raise a new question: why might later generations express less confidence in getting ahead through hard work? One possible explanation is that their experiences of unfair treatment differ. Let’s investigate that possibility rather than assume it is true.\nThe survey asked about four different experiences of unfair treatment. We want to measure how many types of discrimination each respondent reports, not how many times discrimination occurred.\n\nlns_clean |&gt; count(job)\nlns_clean |&gt; count(police)\nlns_clean |&gt; count(housing)\nlns_clean |&gt; count(stores)\n\nRecode each item: yes = 1, no = 0, don’t know/no answer = NA. Then add the four items. A missing response to any item makes the index missing; we do not assume a missing response means no discrimination.\n\nlns_clean &lt;- lns_clean |&gt;\n  mutate(\n    job_yes = case_when(job == 1 ~ 1, \n                        job == 2 ~ 0),\n    police_yes = case_when(police == 1 ~ 1, \n                           police == 2 ~ 0),\n    housing_yes = case_when(housing == 1 ~ 1, \n                            housing == 2 ~ 0),\n    stores_yes = case_when(stores == 1 ~ 1, \n                           stores == 2 ~ 0),\n    discrimination = job_yes + police_yes + housing_yes + stores_yes\n  )\n\nlns_clean |&gt; count(discrimination)\n\nDiscussion: What does a score of 2 mean? Does the index measure frequency, severity, or perceived unfair treatment? What are its limitations?\nNow that we have an index, we can ask whether the proportion reporting at least one type of discrimination differs across generations. Notice that this is a different outcome from the agreement questions.\n\ndisc_by_gen &lt;- lns_clean |&gt;\n  filter(!is.na(generation), !is.na(discrimination)) |&gt;\n  group_by(generation) |&gt;\n  summarise(\n    n = n(),\n    percent = mean(discrimination &gt; 0) * 100\n  )\n\ndisc_by_gen\n\np_disc &lt;- ggplot(disc_by_gen, aes(x = generation, y = percent)) +\n  geom_col(fill = \"steelblue\") +\n  coord_cartesian(ylim = c(0, 100)) +\n  labs(\n    x = \"Generation\", y = \"Reported at least one type (%)\",\n    title = \"Reported discrimination across generations\",\n    caption = \"2006 LNS teaching sample; all four items answered\"\n  ) +\n  theme_minimal()\n\np_disc\n\nDiscussion: Compare this graph with the previous one. Does the fact that the patterns move in opposite directions establish that discrimination causes lower optimism?"
+  },
+  {
+    "objectID": "labs/case-study/index.html#move-from-description-to-regression",
+    "href": "labs/case-study/index.html#move-from-description-to-regression",
+    "title": "Case Study, Part I: The American Dream",
+    "section": "5. Move from description to regression",
+    "text": "5. Move from description to regression\nFrom this point forward, focus on the question about Latinos getting ahead through hard work. Create a common analytical sample so that changes in model coefficients do not simply reflect different respondents being included.\nThe graphs describe separate relationships. Regression lets us examine them together. Could discrimination help account for the generational differences in agreement? Do those differences remain when we compare respondents with similar characteristics?\nTreat education as a categorical predictor so that each level can have its own coefficient. Keep income_group as a numeric ordered score (1–7) to simplify the model. This assumes that moving up one income category is associated with the same change in agreement at every step. The coefficient is not a change per dollar of income.\n\nanalysis &lt;- lns_clean |&gt;\n  mutate(\n    education = factor(education, \n                       levels = c(1, 2, 3),\n                       labels = c(\n                         \"Less than HS\", \n                         \"HS/GED\", \n                         \"Some college or more\"))\n  ) |&gt;\n  select(latino_agree, generation, discrimination, education,\n         age, female, mexican, income_group) |&gt;\n  drop_na()\n\nanalysis |&gt; count(education)\nanalysis |&gt; count(income_group)\nnrow(analysis)\n\nStart with generation alone (m1). Next add our discrimination index (m2) to see whether the estimated generational differences change. Finally, include education, age, gender, national origin and income (m3) to compare respondents who are similar on these characteristics. All three models use the same analytical sample.\n\nm1 &lt;- lm(latino_agree ~ generation, data = analysis)\n\nm2 &lt;- lm(latino_agree ~ generation + discrimination, data = analysis)\n\nm3 &lt;- lm(latino_agree ~ generation + discrimination + education +\n           age + female + mexican + income_group, data = analysis)\n\nsummary(m1)\nsummary(m2)\nsummary(m3)\n\nRather than comparing every number in the three regression tables, focus first on one meaningful contrast: fourth versus first generation. How does the estimated difference change as we add predictors?\n\ndata.frame(\n  model = c(\"Generation\", \"Add discrimination\", \"Add controls\"),\n  fourth_vs_first = c(coef(m1)[\"generation4\"],\n                      coef(m2)[\"generation4\"],\n                      coef(m3)[\"generation4\"])\n)\n\nDiscussion: What changes when we add discrimination? Interpret its coefficient in m3, holding the other variables constant. Does a smaller generational coefficient establish a causal explanation?"
+  },
+  {
+    "objectID": "labs/case-study/index.html#does-education-change-the-relationship",
+    "href": "labs/case-study/index.html#does-education-change-the-relationship",
+    "title": "Case Study, Part I: The American Dream",
+    "section": "6. Does education change the relationship?",
+    "text": "6. Does education change the relationship?\nOur previous model assumes that each additional type of discrimination is associated with the same change in agreement for everyone. But education may change expectations about economic opportunity. Might the relationship between discrimination and agreement differ across education groups?\nBefore fitting the interaction, inspect how many respondents we have at each combination of education and discrimination. What would you expect the relationship to look like?\n\nanalysis |&gt; count(education, discrimination)\n\nm4 &lt;- lm(latino_agree ~ generation + discrimination * education +\n           age + female + mexican + income_group, data = analysis)\n\nsummary(m4)\nanova(m3, m4)\n\nThe additive model (m3) assumes the same discrimination slope at every education level. The interaction model (m4) allows separate slopes. The anova(m3, m4) comparison asks whether allowing those slopes to differ improves the model fit. A significant result is evidence against the equal-slopes assumption under the usual model assumptions; it does not tell us why the slopes differ.\nDiscussion: What does the interaction test tell us? Why might discrimination be associated differently with optimism among people with more formal education?"
+  },
+  {
+    "objectID": "labs/case-study/index.html#turn-our-model-into-a-visualization",
+    "href": "labs/case-study/index.html#turn-our-model-into-a-visualization",
+    "title": "Case Study, Part I: The American Dream",
+    "section": "7. Turn our model into a visualization",
+    "text": "7. Turn our model into a visualization\nUse the same prediction workflow as Lab 10. Compare hypothetical respondents who differ in education and number of discrimination types, while holding generation, age, gender, national origin and income category fixed. For this illustration, use second generation, age 40, female, Mexican origin, and the analytical sample’s mean income-category score. This mean need not correspond to a literal income category; it is a fixed value in our numeric income specification.\n\nprediction_grid &lt;- expand.grid(\n  discrimination = 0:4,\n  education = levels(analysis$education),\n  generation = \"2\",\n  age = 40,\n  female = 1,\n  mexican = 1,\n  income_group = mean(analysis$income_group)\n)\n\npreds &lt;- predict(m4, newdata = prediction_grid,\n                 interval = \"confidence\")\n\ngraph_preds &lt;- bind_cols(prediction_grid, as.data.frame(preds))\n\ngraph_preds\n\nWe have a predicted agreement score for each education–discrimination combination, plus a lower and upper confidence limit. The plot lets us compare the slopes directly. These intervals describe uncertainty about predicted average agreement, not the variation among individual respondents.\n\np_interaction &lt;- ggplot(graph_preds,\n                        aes(x = discrimination, y = fit, color = education)) +\n  geom_line(linewidth = 1) +\n  geom_pointrange(aes(ymin = lwr, ymax = upr)) +\n  scale_x_continuous(breaks = 0:4) +\n  labs(\n    x = \"Number of types of discrimination reported\",\n    y = \"Predicted agreement (1–4)\", color = \"Education\",\n    title = \"Does discrimination challenge belief in economic opportunity?\",\n    subtitle = \"Predicted agreement that Latinos can get ahead through hard work\",\n    caption = \"2006 LNS; 95% model-based confidence intervals\"\n  ) +\n  theme_minimal()\n\np_interaction\n\nDiscussion: Which education group has the steepest estimated slope? Compare predictions at 0 and 4. Are all combinations common in the data? Is the difference substantively meaningful? What would be an alternative explanation?"
+  },
+  {
+    "objectID": "labs/case-study/index.html#possible-extension-generation-and-discrimination-if-there-is-time",
+    "href": "labs/case-study/index.html#possible-extension-generation-and-discrimination-if-there-is-time",
+    "title": "Case Study, Part I: The American Dream",
+    "section": "8. Possible extension: Generation and discrimination (if there is time)",
+    "text": "8. Possible extension: Generation and discrimination (if there is time)\nEducation is one possible source of differences in the relationship between discrimination and agreement. Generation is another: respondents may interpret unfair treatment differently depending on their experiences growing up in or outside the United States.\nFit this alternative interaction and compare it to the additive model m3. We are changing which variable is allowed to modify the discrimination slope, not adding a three-way interaction.\n\nm5 &lt;- lm(latino_agree ~ generation * discrimination + education +\n           age + female + mexican + income_group, data = analysis)\n\nsummary(m5)\nanova(m3, m5)\n\nAs with the education model, we can learn more from a graph than from the interaction coefficients alone. This time vary generation and discrimination, holding education at some college or more, age and income score at their sample means, and gender and national origin at the male and Mexican-origin categories. The fixed profile differs from the one used in m4, so focus on the slopes rather than comparing the absolute heights of the two sets of predictions.\n\nprediction_grid_m5 &lt;- expand.grid(\n  discrimination = 0:4,\n  generation = levels(analysis$generation),\n  education = \"Some college or more\",\n  age = mean(analysis$age, na.rm = TRUE),\n  female = 0,\n  mexican = 1,\n  income_group = mean(analysis$income_group)\n)\n\npreds_m5 &lt;- predict(\n  m5,\n  newdata = prediction_grid_m5,\n  interval = \"confidence\"\n)\n\ngraph_preds_m5 &lt;- bind_cols(\n  prediction_grid_m5,\n  as.data.frame(preds_m5)\n)\n\nFirst plot all the predicted lines together. Which generations have the steepest slopes? Do the lines appear parallel?\n\np_generation &lt;- ggplot(\n  graph_preds_m5,\n  aes(x = discrimination, y = fit, color = generation)\n) +\n  geom_line(linewidth = 1.2) +\n  geom_point(size = 2) +\n  scale_x_continuous(breaks = 0:4) +\n  labs(\n    x = \"Number of types of discrimination reported\",\n    y = \"Predicted agreement (1–4)\",\n    color = \"Generation\",\n    title = \"Does the relationship differ across generations?\",\n    subtitle = \"Predicted agreement that Latinos can get ahead through hard work\"\n  ) +\n  theme_minimal()\n\np_generation\n\nSix lines can be difficult to compare, especially once we include uncertainty. Separate panels allow us to see the slope and confidence interval for each generation, on the same axes.\n\np_generation_ci &lt;- ggplot(\n  graph_preds_m5,\n  aes(x = discrimination, y = fit)\n) +\n  geom_ribbon(aes(ymin = lwr, ymax = upr), alpha = 0.2) +\n  geom_line(linewidth = 1.2, color = \"#BF5700\") +\n  geom_point(color = \"#BF5700\") +\n  facet_wrap(~ generation) +\n  scale_x_continuous(breaks = 0:4) +\n  labs(\n    x = \"Number of types of discrimination reported\",\n    y = \"Predicted agreement (1–4)\",\n    title = \"Discrimination and economic optimism by generation\",\n    subtitle = \"Latinos can get ahead in life if they work hard\",\n    caption = \"2006 LNS; 95% model-based confidence intervals\"\n  ) +\n  theme_minimal()\n\np_generation_ci\n\nDiscussion: Which generations appear to have a stronger negative association? Where is uncertainty greatest? How do the sample sizes at each combination affect our confidence in the pattern? Does a difference in the plotted slopes establish a causal explanation?"
+  },
+  {
+    "objectID": "labs/case-study/index.html#save-your-evidence-for-wednesday",
+    "href": "labs/case-study/index.html#save-your-evidence-for-wednesday",
+    "title": "Case Study, Part I: The American Dream",
+    "section": "9. Save your evidence for Wednesday",
+    "text": "9. Save your evidence for Wednesday\nWe have gone from a research puzzle to descriptive evidence, then to models and predicted values. Save the three core figures so we can select and refine them for a policy audience on Wednesday. If you completed the optional extension, you can save its graph as well.\n\ndir.create(\"figures\", showWarnings = FALSE)\n\nggsave(\"figures/beliefs_by_generation.png\", p_beliefs,\n       width = 8, height = 5, dpi = 300)\nggsave(\"figures/discrimination_by_generation.png\", p_disc,\n       width = 8, height = 5, dpi = 300)\nggsave(\"figures/education_interaction.png\", p_interaction,\n       width = 9, height = 5, dpi = 300)\n\nif (exists(\"p_generation_ci\")) {\n  ggsave(\"figures/generation_interaction.png\", p_generation_ci,\n         width = 9, height = 6, dpi = 300)\n}\n\nDiscussion: Write one sentence stating your main finding, one explaining its policy relevance, and one identifying a limitation. Which figure would you put on a poster? Why?"
   },
   {
     "objectID": "labs/lab01/index.html",
@@ -1166,6 +1243,6 @@
     "href": "schedule.html#unit-6-communicating-quantitative-findings",
     "title": "Schedule",
     "section": "Unit 6: Communicating quantitative findings",
-    "text": "Unit 6: Communicating quantitative findings\n\n\n\n\n\n\n\n\nDate\nClass activity\nPreparation and assignments\n\n\n\n\nMon., Nov. 30\nCommunicating findings to policy audiences\nProject draft\n\n\nWed., Dec. 2\nCase study and project workshop\nBring reproducible analysis\n\n\nFri., Dec. 4\nFinal project support\nComplete remaining analysis\n\n\nMon., Dec. 7\nFinal policy-poster session and course synthesis\nPresent poster and discuss findings\n\n\n\n\n\n\n\n\n\nThe individual reproducible report will be submitted through Canvas during the university’s final submission period. The exact deadline will be posted once the official final-exam schedule is confirmed."
+    "text": "Unit 6: Communicating quantitative findings\n\n\n\nDate\nClass activity\nPreparation and assignments\n\n\n\n\nMon., Nov. 30\nCase Study, Part I: The American Dream — from a policy question to evidence\nCase study guide · Student template · LNS data (CSV)\n\n\nWed., Dec. 2\nCase Study, Part II: From evidence to policy communication and poster design\nBring case study results and figures\n\n\nFri., Dec. 4\nFinal project support\nComplete remaining analysis\n\n\nMon., Dec. 7\nFinal policy-poster session and course synthesis\nPresent poster and discuss findings\n\n\n\n\n\n\n\n\n\nThe individual reproducible report will be submitted through Canvas during the university’s final submission period. The exact deadline will be posted once the official final-exam schedule is confirmed."
   }
 ]
