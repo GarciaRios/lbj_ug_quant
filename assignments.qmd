@@ -36,12 +36,62 @@ The midterm covers Units 1–4 and emphasizes statistical reasoning, interpretat
 
 ## Project proposal and final applied project
 
-The project asks students to formulate an empirical public-policy question, analyze appropriate data, interpret the results, and communicate the findings clearly.
+The final project brings together the skills we have developed throughout the semester: asking meaningful policy questions, working with data, selecting appropriate statistical methods, interpreting results, and communicating findings.
 
-The final project has two connected products:
+The final project consists of two complementary, individually completed components, together worth **30% of your final grade**.
 
-1. **Individual reproducible analysis and report (20%):** A Quarto report containing the question, data documentation, analysis, results, interpretation, uncertainty, and limitations.
-2. **Policy poster and presentation (10%):** A concise poster translating the project for a nontechnical policy audience, accompanied by a brief oral explanation during the class poster session.
+### 1. Individual reproducible analysis and report (20%)
 
-The poster should emphasize one clear question, one or two effective visualizations, the principal finding, substantive importance, and limitations. The poster does not replace the individual code and report.
+You will submit a complete, reproducible research report using Quarto. Your report should document your research process, from the initial research question to the interpretation of your findings.
 
+Your report should include:
+
+- Research question and policy relevance.
+- Description of your data, data source, unit of analysis, and key variables.
+- Data preparation and descriptive statistics.
+- Statistical analysis appropriate to your research question.
+- Relevant tables and visualizations.
+- Interpretation of your results.
+- Discussion of uncertainty, limitations, and policy implications.
+
+Your Quarto document should contain the R code necessary to reproduce your analysis, including your tables and figures. Someone with access to your data and code should be able to reproduce your results.
+
+Submit your source `.qmd` file and rendered HTML report through Canvas, along with any data or supporting files necessary to reproduce your analysis (or instructions for accessing publicly available data). The report is due during the university's final submission period; the exact deadline will be communicated through Canvas.
+
+### 2. Policy poster and presentation (10%)
+
+You will develop a concise research poster that communicates the most important findings of your project to a nontechnical policy audience.
+
+Unlike your reproducible report, your poster should not document every step of your analysis. Instead, it should focus on what you learned, why it matters, and what conclusions can reasonably be drawn from your evidence.
+
+Your poster should emphasize:
+
+- One clear research question and its policy relevance.
+- A brief description of your data and analytical approach.
+- One or two effective data visualizations.
+- Your principal finding and its substantive importance.
+- Relevant policy implications and limitations.
+
+#### Poster design
+
+You have flexibility in how you organize and design your poster. Prioritize meaningful visualizations over large blocks of text, use informative titles and clearly labeled axes, identify your data source, and communicate your findings in accessible language. Your poster should communicate the main finding even when you are not standing next to it.
+
+#### Poster session
+
+We will conclude the semester with a research poster session on **Monday, December 7**, during which you will present your findings and engage in conversations about your research with classmates and invited guests. Be prepared to briefly explain your research question, evidence, principal finding, and limitations, and to answer questions about your analytical choices.
+
+#### Evaluation
+
+Your work will be evaluated on the clarity and relevance of your research question, the appropriateness of your analysis, the accuracy of your interpretation, the effectiveness of your visualizations and communication, and your recognition of uncertainty and limitations.
+
+You are not being evaluated on whether your findings are statistically significant or whether they confirm your expectations. What matters is how well you use evidence to answer your question and how effectively you communicate what you have learned.
+
+### The difference between the two deliverables
+
+Think of the reproducible report as the **documentation of your research** and the poster as the **communication of your research**.
+
+The report demonstrates your ability to conduct a systematic, transparent, and reproducible analysis. The poster demonstrates your ability to translate that analysis into meaningful and accessible evidence for a policy audience.
+
+**Both deliverables are required. The poster does not replace the individual code and report.**
+
+See the [course schedule](schedule.qmd) for the final project preparation and poster session dates.
