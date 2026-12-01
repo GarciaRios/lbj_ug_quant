@@ -151,7 +151,12 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#problem-sets" id="toc-problem-sets" class="nav-link active" data-scroll-target="#problem-sets">Problem sets</a></li>
   <li><a href="#labs" id="toc-labs" class="nav-link" data-scroll-target="#labs">Labs</a></li>
   <li><a href="#midterm" id="toc-midterm" class="nav-link" data-scroll-target="#midterm">Midterm</a></li>
-  <li><a href="#project-proposal-and-final-applied-project" id="toc-project-proposal-and-final-applied-project" class="nav-link" data-scroll-target="#project-proposal-and-final-applied-project">Project proposal and final applied project</a></li>
+  <li><a href="#project-proposal-and-final-applied-project" id="toc-project-proposal-and-final-applied-project" class="nav-link" data-scroll-target="#project-proposal-and-final-applied-project">Project proposal and final applied project</a>
+  <ul class="collapse">
+  <li><a href="#individual-reproducible-analysis-and-report-20" id="toc-individual-reproducible-analysis-and-report-20" class="nav-link" data-scroll-target="#individual-reproducible-analysis-and-report-20">1. Individual reproducible analysis and report (20%)</a></li>
+  <li><a href="#policy-poster-and-presentation-10" id="toc-policy-poster-and-presentation-10" class="nav-link" data-scroll-target="#policy-poster-and-presentation-10">2. Policy poster and presentation (10%)</a></li>
+  <li><a href="#the-difference-between-the-two-deliverables" id="toc-the-difference-between-the-two-deliverables" class="nav-link" data-scroll-target="#the-difference-between-the-two-deliverables">The difference between the two deliverables</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -207,15 +212,59 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="project-proposal-and-final-applied-project" class="level2">
 <h2 class="anchored" data-anchor-id="project-proposal-and-final-applied-project">Project proposal and final applied project</h2>
-<p>The project asks students to formulate an empirical public-policy question, analyze appropriate data, interpret the results, and communicate the findings clearly.</p>
-<p>The final project has two connected products:</p>
-<ol type="1">
-<li><strong>Individual reproducible analysis and report (20%):</strong> A Quarto report containing the question, data documentation, analysis, results, interpretation, uncertainty, and limitations.</li>
-<li><strong>Policy poster and presentation (10%):</strong> A concise poster translating the project for a nontechnical policy audience, accompanied by a brief oral explanation during the class poster session.</li>
-</ol>
-<p>The poster should emphasize one clear question, one or two effective visualizations, the principal finding, substantive importance, and limitations. The poster does not replace the individual code and report.</p>
+<p>The final project brings together the skills we have developed throughout the semester: asking meaningful policy questions, working with data, selecting appropriate statistical methods, interpreting results, and communicating findings.</p>
+<p>The final project consists of two complementary, individually completed components, together worth <strong>30% of your final grade</strong>.</p>
+<section id="individual-reproducible-analysis-and-report-20" class="level3">
+<h3 class="anchored" data-anchor-id="individual-reproducible-analysis-and-report-20">1. Individual reproducible analysis and report (20%)</h3>
+<p>You will submit a complete, reproducible research report using Quarto. Your report should document your research process, from the initial research question to the interpretation of your findings.</p>
+<p>Your report should include:</p>
+<ul>
+<li>Research question and policy relevance.</li>
+<li>Description of your data, data source, unit of analysis, and key variables.</li>
+<li>Data preparation and descriptive statistics.</li>
+<li>Statistical analysis appropriate to your research question.</li>
+<li>Relevant tables and visualizations.</li>
+<li>Interpretation of your results.</li>
+<li>Discussion of uncertainty, limitations, and policy implications.</li>
+</ul>
+<p>Your Quarto document should contain the R code necessary to reproduce your analysis, including your tables and figures. Someone with access to your data and code should be able to reproduce your results.</p>
+<p>Submit your source <code>.qmd</code> file and rendered HTML report through Canvas, along with any data or supporting files necessary to reproduce your analysis (or instructions for accessing publicly available data). The report is due during the university’s final submission period; the exact deadline will be communicated through Canvas.</p>
+</section>
+<section id="policy-poster-and-presentation-10" class="level3">
+<h3 class="anchored" data-anchor-id="policy-poster-and-presentation-10">2. Policy poster and presentation (10%)</h3>
+<p>You will develop a concise research poster that communicates the most important findings of your project to a nontechnical policy audience.</p>
+<p>Unlike your reproducible report, your poster should not document every step of your analysis. Instead, it should focus on what you learned, why it matters, and what conclusions can reasonably be drawn from your evidence.</p>
+<p>Your poster should emphasize:</p>
+<ul>
+<li>One clear research question and its policy relevance.</li>
+<li>A brief description of your data and analytical approach.</li>
+<li>One or two effective data visualizations.</li>
+<li>Your principal finding and its substantive importance.</li>
+<li>Relevant policy implications and limitations.</li>
+</ul>
+<section id="poster-design" class="level4">
+<h4 class="anchored" data-anchor-id="poster-design">Poster design</h4>
+<p>You have flexibility in how you organize and design your poster. Prioritize meaningful visualizations over large blocks of text, use informative titles and clearly labeled axes, identify your data source, and communicate your findings in accessible language. Your poster should communicate the main finding even when you are not standing next to it.</p>
+</section>
+<section id="poster-session" class="level4">
+<h4 class="anchored" data-anchor-id="poster-session">Poster session</h4>
+<p>We will conclude the semester with a research poster session on <strong>Monday, December 7</strong>, during which you will present your findings and engage in conversations about your research with classmates and invited guests. Be prepared to briefly explain your research question, evidence, principal finding, and limitations, and to answer questions about your analytical choices.</p>
+</section>
+<section id="evaluation" class="level4">
+<h4 class="anchored" data-anchor-id="evaluation">Evaluation</h4>
+<p>Your work will be evaluated on the clarity and relevance of your research question, the appropriateness of your analysis, the accuracy of your interpretation, the effectiveness of your visualizations and communication, and your recognition of uncertainty and limitations.</p>
+<p>You are not being evaluated on whether your findings are statistically significant or whether they confirm your expectations. What matters is how well you use evidence to answer your question and how effectively you communicate what you have learned.</p>
+</section>
+</section>
+<section id="the-difference-between-the-two-deliverables" class="level3">
+<h3 class="anchored" data-anchor-id="the-difference-between-the-two-deliverables">The difference between the two deliverables</h3>
+<p>Think of the reproducible report as the <strong>documentation of your research</strong> and the poster as the <strong>communication of your research</strong>.</p>
+<p>The report demonstrates your ability to conduct a systematic, transparent, and reproducible analysis. The poster demonstrates your ability to translate that analysis into meaningful and accessible evidence for a policy audience.</p>
+<p><strong>Both deliverables are required. The poster does not replace the individual code and report.</strong></p>
+<p>See the <a href="./schedule.html">course schedule</a> for the final project preparation and poster session dates.</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
