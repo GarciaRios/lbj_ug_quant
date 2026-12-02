@@ -25,7 +25,7 @@ toc: true
 
 ## Research posters
 
-These examples and templates support the final policy poster assignment. The completed examples use the results and figures from our [Latino National Survey case study](labs/case-study/). You may use PowerPoint, LaTeX, or another tool that works for your project; LaTeX is not required.
+These examples and templates support the final policy poster assignment. The completed examples use the results and figures from our [Latino National Survey case study](labs/case-study/). The PowerPoint version uses two figures, and the downloadable LaTeX version includes an additional figure on reported discrimination. You may use PowerPoint, LaTeX, or another tool that works for your project; LaTeX is not required.
 
 ### Completed example: Rethinking the American Dream
 
