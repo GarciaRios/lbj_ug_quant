@@ -49,10 +49,26 @@ Your report should include:
 - Research question and policy relevance.
 - Description of your data, data source, unit of analysis, and key variables.
 - Data preparation and descriptive statistics.
-- Statistical analysis appropriate to your research question.
+- Statistical analysis appropriate to your research question (see guidance below).
 - Relevant tables and visualizations.
 - Interpretation of your results.
 - Discussion of uncertainty, limitations, and policy implications.
+
+#### Guidance on statistical analysis
+
+Depending on the nature of your project, your analysis may include:
+
+- **Descriptive statistics** to summarize your data and understand your key variables.
+- **Data visualizations** to explore patterns, distributions, and relationships.
+- **Statistical inference**, such as t-tests, ANOVA, or other hypothesis tests, when appropriate to your research question.
+- **Regression analysis** to examine relationships between variables and account for relevant explanatory or control variables.
+- **Post-estimation analysis**, such as predicted values or visualizations of interaction effects, when useful for interpreting and communicating your results.
+
+Regression analysis is strongly encouraged, particularly when your research question involves relationships between multiple variables. However, you are not expected to use every statistical technique covered in the course. Your choice of methods should be guided by your research question, the nature of your data, and what you are trying to explain.
+
+The emphasis is on the appropriateness of your analysis, the accuracy of your interpretation, and your ability to communicate the substantive meaning of your findings, rather than on the number or complexity of the statistical techniques you use.
+
+#### Reproducibility and submission
 
 Your Quarto document should contain the R code necessary to reproduce your analysis, including your tables and figures. Someone with access to your data and code should be able to reproduce your results.
 
