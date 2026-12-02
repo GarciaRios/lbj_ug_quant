@@ -76,6 +76,8 @@ Your poster should emphasize:
 
 You have flexibility in how you organize and design your poster. Prioritize meaningful visualizations over large blocks of text, use informative titles and clearly labeled axes, identify your data source, and communicate your findings in accessible language. Your poster should communicate the main finding even when you are not standing next to it.
 
+[Poster examples, PowerPoint and LaTeX templates](resources.qmd#research-posters) are available on the Resources page.
+
 #### Poster session
 
 We will conclude the semester with a research poster session on **Monday, December 7**, during which you will present your findings and engage in conversations about your research with classmates and invited guests. Be prepared to briefly explain your research question, evidence, principal finding, and limitations, and to answer questions about your analytical choices.

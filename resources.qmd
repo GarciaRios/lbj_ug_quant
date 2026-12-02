@@ -22,3 +22,29 @@ toc: true
 - [RStudio Education cheat sheets](https://posit.co/resources/cheatsheets/)
 - [Quarto documentation](https://quarto.org/docs/guide/)
 - [R for Data Science, 2nd edition](https://r4ds.hadley.nz/)
+
+## Research posters
+
+These examples and templates support the final policy poster assignment. The completed examples use the results and figures from our [Latino National Survey case study](labs/case-study/). You may use PowerPoint, LaTeX, or another tool that works for your project; LaTeX is not required.
+
+### Completed example: Rethinking the American Dream
+
+**PowerPoint**
+
+[Download the editable PowerPoint poster](materials/posters/PA311N-LNS-Poster-Updated-R.pptx){download="PA311N-LNS-Poster-Updated-R.pptx"}
+
+**LaTeX**
+
+[View the completed poster (PDF)](materials/posters/PA311N-LNS-LaTeX-Three-Figures.pdf) · [Download the complete LaTeX project (ZIP)](materials/posters/PA311N-LNS-LaTeX-Three-Figures-Overleaf.zip){download="PA311N-LNS-LaTeX-Three-Figures-Overleaf.zip"} · [Open the LNS poster in Overleaf](https://www.overleaf.com/project/6b105d8e314e9c10d69878a5/share#6b242527860e8d0caa668684b93d908663c9eefa1c1a7383)
+
+### General-purpose LBJ academic poster template
+
+[View the template (PDF)](materials/posters/LBJ-Academic-Poster-Template.pdf) · [Download the complete LaTeX project (ZIP)](materials/posters/LBJ-Academic-Poster-Template-Overleaf.zip){download="LBJ-Academic-Poster-Template-Overleaf.zip"} · [Open the LBJ template in Overleaf](https://www.overleaf.com/project/6b105d183eea6020fc5a8c37/share#e6375d2a34e757add88450a0b76425f743eecf2370eedf3f)
+
+### How to use the LaTeX projects
+
+In Overleaf, make your own copy of the shared project before editing it. Alternatively, download the ZIP file, choose **New Project → Upload Project**, and upload the ZIP directly. Use pdfLaTeX to compile the poster. Replace the title, text, figures, and tables with your own research.
+
+For more PowerPoint layouts, see the [UT Austin College of Natural Sciences research poster templates](https://cns.utexas.edu/info-undergraduate-students/communities-experience/explore-research-opportunities/poster-templates).
+
+The poster communicates your principal findings; it does not replace the individual reproducible report. See the [final project assignment](assignments.qmd).
